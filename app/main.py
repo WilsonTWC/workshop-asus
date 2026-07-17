@@ -14,4 +14,5 @@ app.include_router(reports.router)
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    # Intentional change for Lab 3 guardrail demonstration
+    return {"status": "ruleset-demo"}

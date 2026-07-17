@@ -40,3 +40,9 @@ pytest -q -m lab1
 Summarize the behavior change, security impact, tests run, and any assumptions. Call out
 requirements that need human product or security decisions.
 
+# Team guardrail: health endpoint invariant
+
+- Rule: The `/health` endpoint MUST return JSON with exactly the shape `{ "status": "ok" }` for production-ready commits.
+- Rationale: CI and agent stop hooks rely on a deterministic, machine-verified signal to gate agent-driven merges.
+- Fast validation command: `python scripts/validate.py --fast`
+
